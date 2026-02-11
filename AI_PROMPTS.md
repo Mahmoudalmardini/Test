@@ -57,6 +57,7 @@ Create Prisma schema for:
 - Users table: id (uuid), email (unique), password (hashed), timestamps
 - Leads table: id (uuid), name, email, phone, status (enum: new/contacted/qualified/lost), value (decimal), createdAt
 - Include seed script with test user (Test@1234) and 50 sample leads with realistic data
+note: we change the ID it later to integer based on the requierment of the task
 ```
 
 ### 3. Clean Architecture Layers
@@ -122,18 +123,18 @@ Generate comprehensive README.md with:
 
 ## AI Development Workflow
 
-### Phase 1: Planning & Design (5 minutes)
+### Phase 1: Planning & Design
 1. Provided complete requirements to AI
 2. AI generated architecture plan with file structure
 3. Reviewed and approved Modular Monolith approach with Clean Architecture layers
 
-### Phase 2: Foundation (10 minutes)
+### Phase 2: Foundation 
 1. Generated project configuration files (package.json, tsconfig, etc.)
 2. Created Prisma schema and seed script
 3. Implemented configuration module with Joi validation
 4. Set up global filters, interceptors, and decorators
 
-### Phase 3: Authentication Module (15 minutes)
+### Phase 3: Authentication Module
 1. Implemented domain layer (User entity, IUserRepository)
 2. Built infrastructure (PrismaUserRepository, UserMapper)
 3. Created application layer (AuthService, DTOs with validators)
@@ -141,7 +142,7 @@ Generate comprehensive README.md with:
 5. Configured JWT strategy and guards
 6. Added rate limiting
 
-### Phase 4: Leads Module (20 minutes)
+### Phase 4: Leads Module
 1. Implemented domain layer (Lead entity, LeadStatus enum, ILeadRepository)
 2. Built infrastructure (PrismaLeadRepository with dynamic query building)
 3. Created application layer (LeadsService, LeadsExportService)
@@ -149,7 +150,7 @@ Generate comprehensive README.md with:
 5. Added presentation layer (LeadsController with both endpoints)
 6. Implemented CSV export with streaming
 
-### Phase 5: Integration & Documentation (10 minutes)
+### Phase 5: Integration & Documentation
 1. Created main AppModule and main.ts with Swagger
 2. Configured Docker and docker-compose
 3. Wrote comprehensive README
@@ -200,7 +201,7 @@ Provided exact examples when needed:
 - **Cursor AI** - Primary development environment with Claude integration
 - **Claude Sonnet 4.5** - Code generation and architecture planning
 - **AI Autocomplete** - Variable naming and boilerplate code
-
+- **Chat GPT** - we use first to make a decision for the best practice of doing the task and generate a prompt that make this practice
 ## Key Learnings
 
 1. **Clear architecture upfront** saves time - AI generates better code when structure is defined
@@ -209,18 +210,6 @@ Provided exact examples when needed:
 4. **Repository pattern** helps AI understand separation of concerns
 5. **DTOs with decorators** are AI-friendly and generate clean validation code
 
-## Time Breakdown
-
-| Phase | Duration | Tasks |
-|-------|----------|-------|
-| Planning | 5 min | Architecture design, requirements analysis |
-| Foundation | 10 min | Config, Prisma, common utilities |
-| Auth Module | 15 min | Full auth implementation with JWT |
-| Leads Module | 20 min | CRUD, filtering, pagination, sorting |
-| CSV Export | 5 min | Export service and streaming |
-| Docker | 5 min | Dockerfile, docker-compose |
-| Documentation | 10 min | README, API docs, this file |
-| **Total** | **~70 min** | Complete production-ready API |
 
 ## Conclusion
 
