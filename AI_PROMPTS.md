@@ -327,7 +327,7 @@ enum LeadStatus {
 
 **Validation Coverage:**
 - Email format validation (class-validator `@IsEmail()`)
-- Password strength validation (see Password Requirements below)
+- Password strength validation with strict rules (see [Password Requirements](#password-requirements) section below)
 - Empty field validation (class-validator)
 - Enum validation for status
 - Sort column whitelist validation
@@ -432,6 +432,7 @@ Implement the Auth module following Clean Architecture:
 - Application: AuthService with validateUser() and login(), DTOs with class-validator
 - Presentation: AuthController with Swagger decorators
 - Include JwtStrategy and JwtAuthGuard
+- Password validation: min 8 chars, 1 uppercase, 1 lowercase, 1 number (see Password Requirements section)
 ```
 
 ### 4. Advanced Filtering Implementation
@@ -547,8 +548,10 @@ Explicitly mentioned:
 ### 5. Example-Driven Prompts
 Provided exact examples when needed:
 - "Status must be one of: new, contacted, qualified, lost"
-- "Password regex: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/"
+- "Password requirements: min 8 chars, 1 uppercase, 1 lowercase, 1 number (regex: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/)"
 - "CSV headers: id,name,email,phone,status,value,createdAt"
+
+**Note:** See the [Password Requirements](#password-requirements) section below for complete details on password validation rules.
 
 ## Tips for AI-Assisted Backend Development
 
